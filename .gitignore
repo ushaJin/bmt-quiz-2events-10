@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+
+# Build outputs (if you add build tools later)
+dist/
+build/
+
+# Environment files
+.env
+.env.local

@@ -1,0 +1,198 @@
+<!-- Placeholder Image Creator -->
+<!-- Open this file in a browser, right-click each image and "Save image as..." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Placeholder Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2b2d42;
+            text-align: center;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        canvas {
+            width: 100%;
+            height: auto;
+            border: 2px solid #2b2d42;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .filename {
+            font-weight: bold;
+            color: #ef233c;
+            margin-bottom: 5px;
+        }
+        .download-btn {
+            background: #ef233c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background: #d01828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Download Placeholder Images for TechCon 2025</h1>
+        
+        <div class="instructions">
+            <h2>Instructions:</h2>
+            <ol>
+                <li>Click the "Download" button under each image</li>
+                <li>Save each image with the exact filename shown</li>
+                <li>Save all images to the <strong>images/</strong> folder in your project</li>
+                <li>Or right-click on any image and select "Save image as..."</li>
+            </ol>
+            <p><strong>Note:</strong> These are placeholder images. Replace them with real images from Unsplash for better visual appeal!</p>
+        </div>
+
+        <div id="imageGrid" class="grid"></div>
+    </div>
+
+    <script>
+        const images = [
+            { name: 'keynote.jpg', title: 'Opening Keynote', color: '#4361ee', emoji: '🎤' },
+            { name: 'workshop-js.jpg', title: 'JavaScript Workshop', color: '#f72585', emoji: '💻' },
+            { name: 'cybersecurity.jpg', title: 'Cybersecurity', color: '#7209b7', emoji: '🔒' },
+            { name: 'quantum.jpg', title: 'Quantum Computing', color: '#3a0ca3', emoji: '⚛️' },
+            { name: 'mixer.jpg', title: 'Networking Mixer', color: '#f77f00', emoji: '🍹' },
+            { name: 'ethics.jpg', title: 'ML Ethics', color: '#06ffa5', emoji: '⚖️' },
+            { name: 'scalable.jpg', title: 'Scalable Web Apps', color: '#2ec4b6', emoji: '🚀' },
+            { name: 'react.jpg', title: 'React Performance', color: '#61dafb', emoji: '⚛️' },
+            { name: 'psychology-ux.jpg', title: 'UX Psychology', color: '#e71d36', emoji: '🧠' },
+            { name: 'panel-remote.jpg', title: 'Remote Work Panel', color: '#ff9f1c', emoji: '🏠' },
+            { name: 'ui-ux.jpg', title: 'UI/UX Design', color: '#c9184a', emoji: '🎨' },
+            { name: 'serverless.jpg', title: 'Serverless', color: '#06a77d', emoji: '☁️' },
+            { name: 'webassembly.jpg', title: 'WebAssembly', color: '#5f0f40', emoji: '⚡' },
+            { name: 'd3.jpg', title: 'Data Visualization', color: '#f15bb5', emoji: '📊' },
+            { name: 'panel-ama.jpg', title: 'Closing Panel', color: '#fca311', emoji: '💬' },
+            { name: 'hackathon.jpg', title: 'Hackathon', color: '#00b4d8', emoji: '👾' },
+            { name: 'api.jpg', title: 'API Design', color: '#0077b6', emoji: '🔌' },
+            { name: 'devops.jpg', title: 'DevOps', color: '#e63946', emoji: '🔄' },
+            { name: 'mobile-first.jpg', title: 'Mobile-First', color: '#14213d', emoji: '📱' },
+            { name: 'awards.jpg', title: 'Awards Ceremony', color: '#ffd700', emoji: '🏆' }
+        ];
+
+        const grid = document.getElementById('imageGrid');
+
+        images.forEach(img => {
+            const item = document.createElement('div');
+            item.className = 'item';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 800;
+            const ctx = canvas.getContext('2d');
+
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 800);
+            gradient.addColorStop(0, img.color);
+            gradient.addColorStop(1, adjustBrightness(img.color, -30));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 800);
+
+            // Add pattern
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 20; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * 40);
+                ctx.lineTo(1200, i * 40);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(i * 60, 0);
+                ctx.lineTo(i * 60, 800);
+                ctx.stroke();
+            }
+
+            // Add emoji
+            ctx.font = 'bold 200px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.fillText(img.emoji, 600, 300);
+
+            // Add title
+            ctx.font = 'bold 60px Arial';
+            ctx.fillStyle = 'white';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(img.title, 600, 500);
+
+            // Add "TechCon 2025"
+            ctx.font = '30px Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillText('TechCon 2025', 600, 600);
+
+            const filename = document.createElement('div');
+            filename.className = 'filename';
+            filename.textContent = img.name;
+
+            const downloadBtn = document.createElement('button');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = 'Download';
+            downloadBtn.onclick = () => downloadImage(canvas, img.name);
+
+            item.appendChild(filename);
+            item.appendChild(canvas);
+            item.appendChild(downloadBtn);
+            grid.appendChild(item);
+        });
+
+        function adjustBrightness(color, percent) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return '#' + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255))
+                .toString(16).slice(1);
+        }
+
+        function downloadImage(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+    </script>
+</body>
+</html>
